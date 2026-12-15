@@ -13,6 +13,7 @@ import { Empty } from "@/components/ui/empty";
 import { Sheet } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDeleteTransaction, useTransaction } from "@/features/transactions/hooks";
+import { useWallets } from "@/features/wallets/hooks";
 import { ApiError } from "@/lib/api/client";
 import { formatDate, monthLabel } from "@/lib/period";
 
@@ -21,6 +22,7 @@ import { EditSheet } from "./edit-sheet";
 export function TransactionDetail({ id }: { id: string }) {
   const router = useRouter();
   const transaction = useTransaction(id);
+  const wallets = useWallets();
   const remove = useDeleteTransaction(id);
 
   const [editing, setEditing] = useState(false);
@@ -132,8 +134,10 @@ export function TransactionDetail({ id }: { id: string }) {
               strong
             />
             <DetailRow label="Kategori" value={data.category.name} />
-            {/* ponytail: API belum punya metode bayar; semua transaksi tunai. Tambah field saat ada pilihan metode. */}
-            <DetailRow label="Cara bayar" value="Tunai" />
+            <DetailRow
+              label="Cara bayar"
+              value={wallets.data?.find((w) => w.id === data.wallet_id)?.name ?? "Tunai"}
+            />
             <DetailRow label="Tanggal" value={formatDate(data.occurred_at)} />
             <DetailRow label="Catatan" value={data.note ?? "Tidak ada catatan"} muted={!data.note} />
           </div>
