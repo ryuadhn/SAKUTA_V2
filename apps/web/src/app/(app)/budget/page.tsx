@@ -83,7 +83,7 @@ export default function BudgetPage() {
         <>
           <section
             aria-label="Sisa budget bulan ini"
-            className="relative mx-5 mt-3 h-[184px] overflow-hidden rounded-[24px] bg-ink-900"
+            className="relative mx-5 mt-3 overflow-hidden rounded-[24px] bg-ink-900 p-5"
           >
             <Image
               src="/figma/brand/flower-outer.svg"
@@ -110,71 +110,87 @@ export default function BudgetPage() {
               className="pointer-events-none absolute left-[313px] top-[6px]"
             />
 
-            <div className="absolute left-[22px] top-5 flex items-center gap-[6px]">
-              <p className="text-[11px] font-bold leading-4 tracking-[1.1px] text-sage-500">
-                SISA BUDGET {shortUpper(month)}
-              </p>
-              <EyeToggle className="-my-1" />
-            </div>
-            <p className="tabular absolute left-5 top-10 text-[32px] font-extrabold leading-10 tracking-[-1.3px] text-paper-0">
-              <Amount value={remaining} />
-            </p>
-            <p className="absolute left-[22px] top-[84px] text-[11px] font-medium leading-4 text-sage-500">
-              Total budget <Amount value={data?.total_amount ?? 0} />
-            </p>
+            <div className="relative z-10 space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-bold leading-4 tracking-[1.1px] text-sage-500">
+                  SISA BUDGET {shortUpper(month)}
+                </p>
+                <EyeToggle />
+              </div>
 
-            <Image
-              src="/figma/brand/clock-ring.svg"
-              alt=""
-              width={65}
-              height={56}
-              aria-hidden
-              className="pointer-events-none absolute left-[235px] top-8"
-            />
-            <p className="tabular absolute left-[234px] top-[50px] w-[68px] text-center text-[19px] font-extrabold tracking-[-0.7px] text-paper-0">
-              {Math.round(totalPercent)}%
-            </p>
-            <p className="absolute left-[234px] top-[72px] w-[68px] text-center text-[10px] font-semibold leading-[14px] text-sage-500">
-              terpakai
-            </p>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="tabular text-[30px] font-extrabold leading-tight tracking-[-1px] text-paper-0">
+                    <Amount value={remaining} />
+                  </p>
+                  <p className="mt-1 text-[11.5px] font-medium leading-4 text-sage-500">
+                    Total budget <Amount value={data?.total_amount ?? 0} />
+                  </p>
+                </div>
 
-            <div className="absolute left-[22px] top-[108px] flex h-[7px] w-[306px] gap-[2px] overflow-hidden rounded-[3.5px] bg-[#1c443a]">
-              {items.slice(0, 4).map((item, index) => (
-                <span
-                  key={item.category_id}
-                  style={{
-                    width: `${Math.max(Math.min(item.percent, 100), 3)}%`,
-                    backgroundColor:
-                      item.state === "lewat"
-                        ? "#b42318"
-                        : item.state === "hampir"
-                          ? "#d9822b"
-                          : SEGMENT_FILL[index] ?? "#3f7b6d",
-                  }}
-                  className="h-full"
-                />
-              ))}
-            </div>
-
-            <div className="absolute left-[22px] top-[124px] flex h-3 w-[306px] items-center gap-4 overflow-hidden">
-              {items.slice(0, 4).map((item, index) => (
-                <span key={item.category_id} className="flex items-center gap-[5px]">
-                  <span
+                <div className="relative flex size-[66px] shrink-0 flex-col items-center justify-center">
+                  <Image
+                    src="/figma/brand/clock-ring.svg"
+                    alt=""
+                    width={65}
+                    height={56}
                     aria-hidden
-                    className="size-[5px] shrink-0 rounded-[2.5px]"
-                    style={{ backgroundColor: SEGMENT_FILL[index] ?? "#3f7b6d" }}
+                    className="pointer-events-none absolute inset-0 m-auto"
                   />
-                  <span className="whitespace-nowrap text-[9px] font-semibold text-sage-500">
-                    {shortCategory(item.category_name)}
-                  </span>
-                </span>
-              ))}
-            </div>
+                  <p className="tabular relative text-center text-[18px] font-extrabold leading-none tracking-[-0.5px] text-paper-0">
+                    {Math.round(totalPercent)}%
+                  </p>
+                  <p className="relative mt-0.5 text-center text-[9.5px] font-semibold leading-none text-sage-500">
+                    terpakai
+                  </p>
+                </div>
+              </div>
 
-            <div className="absolute left-[22px] top-[148px] h-px w-[306px] bg-[#1b4438]" />
-            <p className="absolute left-[22px] top-[158px] w-[306px] text-[11px] font-semibold leading-4 text-[#c9e9dc]">
-              {daysLeft > 0 ? `${daysLeft} hari lagi · ` : ""}acuan <Amount value={perDay} />/hari
-            </p>
+              <div className="space-y-2">
+                <div className="flex h-[7px] w-full gap-[2px] overflow-hidden rounded-[3.5px] bg-[#1c443a]">
+                  {items.slice(0, 4).map((item, index) => (
+                    <span
+                      key={item.category_id}
+                      style={{
+                        width: `${Math.max(Math.min(item.percent, 100), 3)}%`,
+                        backgroundColor:
+                          item.state === "lewat"
+                            ? "#b42318"
+                            : item.state === "hampir"
+                              ? "#d9822b"
+                              : SEGMENT_FILL[index] ?? "#3f7b6d",
+                      }}
+                      className="h-full"
+                    />
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+                  {items.slice(0, 3).map((item, index) => (
+                    <span key={item.category_id} className="flex items-center gap-[5px]">
+                      <span
+                        aria-hidden
+                        className="size-[5px] shrink-0 rounded-[2.5px]"
+                        style={{ backgroundColor: SEGMENT_FILL[index] ?? "#3f7b6d" }}
+                      />
+                      <span className="whitespace-nowrap text-[10px] font-semibold text-sage-500">
+                        {shortCategory(item.category_name)}
+                      </span>
+                    </span>
+                  ))}
+                  {items.length > 3 ? (
+                    <span className="text-[10px] font-semibold text-sage-500">
+                      +{items.length - 3} lainnya
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="h-px w-full bg-[#1b4438]" />
+              <p className="tabular text-[11px] font-semibold leading-4 text-[#c9e9dc]">
+                {daysLeft > 0 ? `${daysLeft} hari lagi · ` : ""}acuan <Amount value={perDay} />/hari
+              </p>
+            </div>
           </section>
 
           <div className="mt-4 flex items-center gap-2 px-5">
