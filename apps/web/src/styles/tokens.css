@@ -1,0 +1,51 @@
+/*
+ * Satu-satunya sumber warna, radius, dan bayangan.
+ * Jangan menulis nilai hex di komponen: pakai token ini lewat utility Tailwind.
+ *
+ * Nilai diambil langsung dari Figma (file dNtSKkhCWCnH3SGEQEXbCQ), bukan dikira-kira.
+ */
+:root {
+  --sakuta-ink-900: #0a1f1a;
+  --sakuta-ink-700: #10211d;
+
+  --sakuta-green-700: #106050;
+  --sakuta-green-600: #176b5b;
+  --sakuta-green-500: #0e6b57;
+
+  --sakuta-slate-700: #596c68;
+  --sakuta-slate-600: #62726a;
+  --sakuta-slate-500: #586c72;
+
+  --sakuta-sage-500: #8fa39a;
+  --sakuta-sage-300: #abc3b6;
+  --sakuta-sage-200: #d9e7e1;
+  --sakuta-sage-100: #dce9e2;
+
+  --sakuta-sand-700: #7a5f28;
+  --sakuta-sand-100: #f3ecdf;
+
+  --sakuta-lime-400: #d7ff52;
+
+  --sakuta-paper-100: #edf1ec;
+  --sakuta-paper-50: #f5f7f5;
+  --sakuta-paper-0: #ffffff;
+  --sakuta-line: #e2e8e3;
+
+  --sakuta-danger-600: #b42318;
+  --sakuta-danger-50: #fbe9e8;
+  --sakuta-warn-600: #b54708;
+  --sakuta-warn-50: #fef0c7;
+
+  --sakuta-radius-nav: 25px;
+  --sakuta-radius-card: 18px;
+  --sakuta-radius-sheet: 24px;
+  --sakuta-radius-tile: 9px;
+  --sakuta-radius-control: 14px;
+
+  --sakuta-shadow-card: 0 0 0 1px var(--sakuta-line);
+  --sakuta-shadow-saldo: 0 4px 15px rgba(0, 0, 0, 0.25);
+  --sakuta-shadow-fab: 0 4px 10px rgba(10, 31, 26, 0.18);
+  --sakuta-shadow-sheet: 0 -12px 40px rgba(10, 31, 26, 0.18);
+
+  --sakuta-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
