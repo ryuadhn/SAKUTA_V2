@@ -40,7 +40,7 @@ export function KartuSaldo({ balance, income, expense }: KartuSaldoProps) {
         className="pointer-events-none absolute left-[313px] top-[6px]"
       />
 
-      <div className="absolute left-[22px] top-[20px] flex items-center gap-[6px]">
+      <div className="absolute left-[22px] top-[20px] flex items-center gap-2.5">
         <p className="text-[11px] font-bold tracking-[1.1px] text-sage-500">TOTAL SALDO</p>
         <EyeToggle className="-my-1" />
       </div>

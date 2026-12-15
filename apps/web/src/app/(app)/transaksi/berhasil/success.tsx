@@ -99,13 +99,13 @@ export function SuccessView() {
           className="pointer-events-none absolute left-[272px] top-6"
         />
 
-        <p className="absolute left-6 top-[41px] text-[26px] font-extrabold tracking-[-0.9px] text-paper-0">
-          Tersimpan
-        </p>
+        <div className="absolute left-6 top-[34px] flex items-center gap-3">
+          <p className="text-[26px] font-extrabold tracking-[-0.9px] text-paper-0">Tersimpan</p>
+          <EyeToggle className="-my-1" />
+        </div>
         <p className="absolute left-6 top-[77px] text-[12.5px] font-medium text-[#8fc9b4]">
           Saldo kamu sudah diperbarui
         </p>
-        <EyeToggle className="absolute right-3 top-4" />
 
         <div className="absolute left-[25px] top-[125px] h-[2px] w-[302px] bg-[#1e4a3e]" />
         <div className="absolute left-[25px] top-[145px] flex w-[302px] gap-5">
