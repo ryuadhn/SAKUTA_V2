@@ -47,6 +47,7 @@ export interface Transaction {
   type: TransactionType;
   amount: number;
   category: CategoryBrief;
+  wallet_id?: string | null;
   note: string | null;
   occurred_at: string;
   source: "manual" | "chat";
@@ -63,6 +64,7 @@ export interface TransactionInput {
   type: TransactionType;
   amount: number;
   category_id: string;
+  wallet_id?: string | null;
   note?: string | null;
   occurred_at: string;
 }
