@@ -137,13 +137,13 @@ export default function DompetPage() {
       ) : null}
 
       <WalletFormSheet
-        key={formOpen ? (editing?.id ?? "new") : "closed"}
+        key={formOpen ? `wallet-${editing?.id ?? "new"}` : "wallet-closed"}
         open={formOpen}
         editing={editing}
         onClose={() => setFormOpen(false)}
       />
       <TransferSheet
-        key={transferOpen ? "open" : "closed"}
+        key={transferOpen ? "transfer-open" : "transfer-closed"}
         open={transferOpen}
         wallets={list}
         onClose={() => setTransferOpen(false)}
