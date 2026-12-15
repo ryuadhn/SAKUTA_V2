@@ -1,0 +1,27 @@
+{
+  "name": "Sakuta — Catatan Keuangan",
+  "short_name": "Sakuta",
+  "description": "Catat pengeluaran dalam hitungan detik, lihat sisa budget, dan pahami ke mana uang pergi.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F8F6",
+  "theme_color": "#0A1F1A",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
