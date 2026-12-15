@@ -1,8 +1,9 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import { OfflineBanner } from "@/components/app/offline-banner";
 import { AuthProvider } from "@/features/auth/auth-provider";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -19,9 +20,18 @@ export function Providers({ children }: { children: ReactNode }) {
       }),
   );
 
+  useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+    }
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>{children}</AuthProvider>
+      <AuthProvider>
+        <OfflineBanner />
+        {children}
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
