@@ -162,3 +162,32 @@ export interface ApiErrorBody {
     fields?: Record<string, string>;
   };
 }
+
+export type WalletKind = "cash" | "bank" | "ewallet";
+
+export interface Wallet {
+  id: string;
+  name: string;
+  kind: WalletKind;
+  balance: number;
+  is_default: boolean;
+  created_at: string;
+}
+
+export interface WalletTransfer {
+  id: string;
+  from_wallet_id: string;
+  to_wallet_id: string;
+  amount: number;
+  note: string | null;
+  occurred_at: string;
+}
+
+export interface SavingGoal {
+  id: string;
+  name: string;
+  target_amount: number;
+  current_amount: number;
+  target_date: string | null;
+  created_at: string;
+}
