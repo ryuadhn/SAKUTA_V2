@@ -14,7 +14,6 @@ import { Empty } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useBudgets } from "@/features/budgets/hooks";
 import { useMonthly } from "@/features/reports/hooks";
-import { formatRupiah } from "@/lib/money";
 import { currentMonth, monthLabel } from "@/lib/period";
 
 /** Warna segmen berurut sesuai Figma: lime → sage terang → sage → sage tua. */
@@ -109,7 +108,7 @@ export default function LaporanPage() {
               className="pointer-events-none absolute left-[313px] top-[6px]"
             />
 
-            <div className="absolute left-[22px] top-5 flex items-center gap-[6px]">
+            <div className="absolute left-[22px] top-5 flex items-center gap-2.5">
               <p className="text-[9.5px] font-bold tracking-[1.1px] text-sage-500">
                 TOTAL PENGELUARAN
               </p>
@@ -136,7 +135,7 @@ export default function LaporanPage() {
 
             <div className="absolute left-[22px] top-[117px] h-px w-[306px] bg-[#1b4438]" />
             <p className="absolute left-5 top-[129px] text-[9.5px] font-semibold text-[#c9e9dc]">
-              Rata-rata {formatRupiah(data.daily_average)}/hari · {daysInMonth(month)} hari
+              Rata-rata <Amount value={data.daily_average} />/hari · {daysInMonth(month)} hari
             </p>
           </section>
 
@@ -162,23 +161,23 @@ export default function LaporanPage() {
                 <Link
                   key={slice.category_id}
                   href={`/laporan/rincian?month=${month}`}
-                  className="block px-4 pb-[10px] pt-2"
+                  className="block space-y-2.5 px-4 py-3.5"
                   style={index > 0 ? { borderTop: "1px solid #eff3ee" } : undefined}
                 >
-                  <span className="flex h-7 items-center gap-[10px]">
-                    <CategoryIcon name={slice.icon} tile={26} size={12} />
+                  <span className="flex min-h-[38px] items-center gap-3">
+                    <CategoryIcon name={slice.icon} tile={34} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px] font-bold leading-[18px] tracking-[-0.25px] text-ink-700">
                         {slice.name}
                       </span>
-                      <span className="block text-[9px] font-medium leading-[13px] text-[#64746c]">
+                      <span className="mt-0.5 block text-[10.5px] font-medium leading-[14px] text-[#64746c]">
                         {slice.count} transaksi
                       </span>
                     </span>
-                    <span className="tabular shrink-0 text-right text-[13px] font-extrabold tracking-[-0.4px] text-ink-700">
-                      {formatRupiah(slice.amount)}
+                    <span className="tabular shrink-0 text-right text-[13.5px] font-extrabold tracking-[-0.3px] text-ink-700">
+                      <Amount value={slice.amount} />
                     </span>
-                    <span className="tabular w-[30px] shrink-0 text-right text-[9.5px] font-semibold text-[#64746c]">
+                    <span className="tabular w-[32px] shrink-0 text-right text-[10.5px] font-semibold text-[#64746c]">
                       {Math.round(slice.percent)}%
                     </span>
                     <Image
@@ -189,15 +188,15 @@ export default function LaporanPage() {
                       aria-hidden
                     />
                   </span>
-                  <span className="mt-[6px] flex h-1 w-full overflow-hidden rounded-[2px] bg-[#edf1ec]">
+                  <span className="flex h-1.5 w-full overflow-hidden rounded-[3px] bg-[#edf1ec]">
                     <span
-                      className="h-full rounded-[2px]"
+                      className="h-full rounded-[3px]"
                       style={{ width: `${Math.min(slice.percent, 100)}%`, backgroundColor: fill }}
                     />
                   </span>
                   {budget ? (
-                    <span className="mt-[6px] block text-right text-[9.5px] font-semibold text-[#64746c]">
-                      {Math.round(budget.percent)}% dari budget {formatRupiah(budget.amount)}
+                    <span className="block text-right text-[10.5px] font-semibold text-[#64746c]">
+                      {Math.round(budget.percent)}% dari budget <Amount value={budget.amount} />
                       {budget.state === "hampir"
                         ? ", mendekati batas"
                         : budget.state === "lewat"
@@ -242,13 +241,13 @@ export default function LaporanPage() {
               <span className="flex items-center gap-[5px]">
                 <span aria-hidden className="size-[5px] rounded-[2.5px] bg-lime-400" />
                 <span className="text-[9.5px] font-semibold text-slate-600">
-                  Keluar {formatRupiah(totalExpense)}
+                  Keluar <Amount value={totalExpense} />
                 </span>
               </span>
               <span className="flex items-center gap-[5px]">
                 <span aria-hidden className="size-[5px] rounded-[2.5px] bg-[#8ac7af]" />
                 <span className="text-[9.5px] font-semibold text-slate-600">
-                  Masuk {formatRupiah(income)}
+                  Masuk <Amount value={income} />
                 </span>
               </span>
             </div>
