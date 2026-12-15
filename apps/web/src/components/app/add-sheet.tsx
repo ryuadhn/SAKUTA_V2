@@ -83,7 +83,7 @@ export function AddSheet({ open, onClose }: { open: boolean; onClose: () => void
                 onClose();
                 router.push(option.href);
               }}
-              className="flex h-[72px] w-full items-center gap-3 rounded-[18px] border border-[#dde7e3] bg-paper-0 p-[14px] text-left"
+              className="flex min-h-[72px] w-full items-center gap-3 rounded-[18px] border border-[#dde7e3] bg-paper-0 px-3.5 py-3 text-left"
             >
               <span
                 aria-hidden
@@ -94,16 +94,16 @@ export function AddSheet({ open, onClose }: { open: boolean; onClose: () => void
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
-                  <span className="text-[15px] font-semibold leading-[1.4] text-ink-700">
+                  <span className="whitespace-nowrap text-[14.5px] font-bold leading-snug tracking-[-0.2px] text-ink-700">
                     {option.title}
                   </span>
                   {"badge" in option ? (
-                    <span className="rounded-full bg-lime-400 px-2 py-[3px] text-[10.5px] font-semibold text-ink-900">
+                    <span className="shrink-0 whitespace-nowrap rounded-full bg-lime-400 px-2.5 py-0.5 text-[10px] font-bold leading-tight text-ink-900">
                       {option.badge}
                     </span>
                   ) : null}
                 </span>
-                <span className="block text-[12px] leading-[1.4] text-[#62726a]">
+                <span className="mt-0.5 block text-[11.5px] leading-snug text-[#62726a]">
                   {option.description}
                 </span>
               </span>
