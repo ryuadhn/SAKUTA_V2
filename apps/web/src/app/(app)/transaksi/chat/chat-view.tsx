@@ -96,7 +96,7 @@ export function ChatView() {
 
   return (
     <div className="pb-28">
-      <header className="flex items-start px-5 pt-2">
+      <header className="flex items-center px-5 pt-5">
         <button
           type="button"
           onClick={() => router.push("/")}
@@ -106,43 +106,36 @@ export function ChatView() {
           <Image src="/figma/icon/back.svg" alt="" width={40} height={40} aria-hidden />
         </button>
         <div className="ml-3 min-w-0 flex-1">
-          <h1 className="text-[20px] font-bold leading-[25px] tracking-[-0.5px] text-ink-700">
+          <h1 className="text-[18px] font-bold leading-tight tracking-[-0.5px] text-ink-700">
             Catat cepat
           </h1>
-          <p className="text-[13px] leading-4 text-[#586c72]">
+          <p className="text-[11.5px] leading-4 text-[#586c72]">
             Ketik seperti biasa, Sakuta mencatat
           </p>
         </div>
-        <span className="relative size-10 shrink-0">
-          <Image
-            src="/figma/brand/avatar-sakuta.svg"
-            alt=""
-            width={72}
-            height={72}
-            aria-hidden
-            className="absolute -top-3 -left-4 size-[72px] max-w-none"
-          />
+        <span className="relative flex size-10 shrink-0 items-center justify-center rounded-[14px] bg-ink-900">
+          <Image src="/figma/brand/logo-mark.svg" alt="" width={18} height={18} aria-hidden className="brightness-0 invert" />
           <span
             aria-hidden
-            className="absolute -bottom-1 -right-1 size-3 rounded-full border border-[#f5f7f5] bg-lime-400"
+            className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-paper-50 bg-lime-400"
           />
         </span>
       </header>
 
-      <div className="mt-[26px] flex justify-center">
-        <span className="flex h-[26px] items-center rounded-[13px] border border-line bg-paper-0 px-[18px] text-[12px] text-[#586c72]">
+      <div className="mt-5 flex justify-center">
+        <span className="flex h-[26px] items-center rounded-[13px] border border-line bg-paper-0 px-[18px] text-[11.5px] font-medium text-[#586c72]">
           {dayLabel(today)}, {dayMonth(today)}
         </span>
       </div>
 
-      <div className="mt-2 flex items-end gap-1 pl-5">
+      <div className="mt-3 flex items-start gap-2.5 px-5">
         <span
           aria-hidden
-          className="mb-0.5 flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-lime-400"
+          className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-lime-400"
         >
           <Image src="/figma/brand/logo-mark.svg" alt="" width={16} height={16} aria-hidden />
         </span>
-        <p className="w-[260px] rounded-[18px] border border-line bg-paper-0 px-4 py-3 text-[14px] leading-[19px] text-ink-700 shadow-[0_4px_8px_#0f211c12]">
+        <p className="max-w-[270px] rounded-[18px] border border-line bg-paper-0 px-4 py-3 text-[13.5px] leading-[19px] text-ink-700 shadow-[0_4px_8px_#0f211c12]">
           Halo! Cukup ketik nominal dan keterangannya, misalnya makan siang 35rb.
         </p>
       </div>
@@ -247,9 +240,9 @@ export function ChatView() {
         ))}
       </div>
 
-      <div className="mx-5 mt-6 flex h-14 items-center gap-[10px] rounded-[14px] bg-[#edfccc] pl-4 pr-3">
-        <Image src="/figma/icon/bulb-sm.svg" alt="" width={12} height={15} aria-hidden />
-        <p className="flex-1 text-[13px] leading-4 text-ink-700">
+      <div className="mx-5 mt-5 flex min-h-14 items-center gap-2.5 rounded-[14px] bg-[#edfccc] px-4 py-3">
+        <Image src="/figma/icon/bulb-sm.svg" alt="" width={18} height={18} aria-hidden className="shrink-0" />
+        <p className="flex-1 text-[12.5px] leading-[18px] text-ink-700">
           Angka boleh 35rb atau 35000. Kalau kategorinya belum jelas, aku tanya dulu.
         </p>
       </div>
@@ -258,8 +251,8 @@ export function ChatView() {
         onSubmit={onSubmit}
         className="fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[390px] px-5 pb-[26px]"
       >
-        <div className="flex items-center">
-          <div className="flex h-14 flex-1 items-center gap-2 rounded-[28px] border border-line bg-paper-0 pl-5 pr-3 shadow-[0_4px_8px_#0f211c12]">
+        <div className="flex items-center gap-3">
+          <div className="flex h-14 flex-1 items-center gap-2 rounded-[28px] border border-line bg-paper-0 pl-5 pr-4 shadow-[0_4px_8px_#0f211c12]">
             <input
               ref={input}
               value={text}
@@ -269,22 +262,22 @@ export function ChatView() {
               aria-label="Kalimat transaksi"
               className="min-w-0 flex-1 bg-transparent text-[14px] leading-[18px] text-ink-700 outline-none placeholder:text-[#8d9d96]"
             />
-            <Image src="/figma/icon/mic.svg" alt="" width={16} height={13} aria-hidden />
           </div>
           <button
             type="submit"
             aria-label="Kirim"
             disabled={parse.isPending}
-            className="relative ml-3 size-14 shrink-0 overflow-hidden rounded-full disabled:opacity-60"
+            className="flex size-14 shrink-0 items-center justify-center rounded-full bg-ink-900 text-lime-400 shadow-fab disabled:opacity-60"
           >
-            <Image
-              src="/figma/icon/send-circle.svg"
-              alt=""
-              width={88}
-              height={88}
-              aria-hidden
-              className="absolute -top-3 -left-4 size-[88px] max-w-none"
-            />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+              <path
+                d="M5 12H19M19 12L13 6M19 12L13 18"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         </div>
       </form>
