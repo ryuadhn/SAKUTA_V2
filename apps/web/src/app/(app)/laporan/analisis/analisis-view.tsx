@@ -128,7 +128,7 @@ export function AnalisisView() {
           <p className="absolute left-[22px] top-[106px] text-[10px] font-semibold text-[#c9e9dc]">
             {Math.round(percent)}% dari total <Amount value={total} />
           </p>
-          <EyeToggle className="absolute right-4 top-[24px]" />
+          <EyeToggle className="absolute right-5 top-5 z-10 rounded-full bg-ink-900/60" />
 
           <div className="absolute left-[22px] top-[124px] h-px w-[306px] bg-[#1b4438]" />
           <div className="absolute left-[22px] top-[132px] flex h-4 w-[306px] items-center gap-4 text-[8.5px] font-semibold text-[#8fa39a]">

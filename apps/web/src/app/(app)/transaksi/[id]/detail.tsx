@@ -117,7 +117,7 @@ export function TransactionDetail({ id }: { id: string }) {
             <p className="absolute left-[24px] top-[120px] text-[9.5px] font-semibold text-sage-500">
               {income ? "Pemasukan" : "Pengeluaran"} · tercatat
             </p>
-            <EyeToggle className="absolute right-4 top-[22px]" />
+            <EyeToggle className="absolute right-5 top-5 z-10 rounded-full bg-ink-900/60" />
           </section>
 
           <p className="mt-5 px-5 text-[14px] font-bold tracking-[-0.3px] text-ink-700">Rincian</p>
