@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { CategoryIcon } from "@/components/app/category-icon";
 import { Amount } from "@/components/app/amount";
 import { EyeToggle } from "@/components/app/eye-toggle";
+import { MonthSwitcher } from "@/components/app/month-switcher";
 import { PageHeader } from "@/components/app/page-header";
 import { TransactionRow } from "@/components/app/transaction-row";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useCategories } from "@/features/categories/hooks";
 import { useSummary } from "@/features/reports/hooks";
 import { useTransactionPages } from "@/features/transactions/hooks";
+import { downloadTransactionsCsv } from "@/lib/export-csv";
 import { addMonths, currentMonth, monthLabel } from "@/lib/period";
 
 import type { TransactionType } from "@/lib/api/types";
@@ -29,7 +31,8 @@ const CHIPS: { value: Filter; label: string }[] = [
 ];
 
 export default function RiwayatPage() {
-  const [month] = useState(currentMonth());  const [type, setType] = useState<Filter>("all");
+  const [month, setMonth] = useState(currentMonth());
+  const [type, setType] = useState<Filter>("all");
   const [categoryId, setCategoryId] = useState<string | undefined>();
   const [search, setSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
@@ -57,12 +60,13 @@ export default function RiwayatPage() {
 
   return (
     <div className="pb-4">
-      <div className="px-5 pt-5">
+      <div className="flex items-start justify-between gap-3 px-5 pt-5">
         <PageHeader
           large
           title="Riwayat transaksi"
           subtitle={`${monthLabel(month)} · ${categoryId ? "satu kategori" : "semua kategori"}`}
         />
+        <MonthSwitcher month={month} onChange={setMonth} compact />
       </div>
 
       <div className="mx-5 mt-4 flex h-11 items-center gap-[10px] rounded-control bg-paper-0 pl-[15px] pr-[10px] shadow-card">
@@ -75,6 +79,15 @@ export default function RiwayatPage() {
           aria-label="Cari transaksi"
           className="min-w-0 flex-1 bg-transparent text-[13px] text-ink-700 outline-none placeholder:text-slate-500"
         />
+        <button
+          type="button"
+          onClick={() => downloadTransactionsCsv(items, `sakuta-riwayat-${month}.csv`)}
+          disabled={items.length === 0}
+          aria-label="Ekspor CSV"
+          className="flex h-6 items-center rounded-[8px] bg-[#eef2ed] px-[10px] text-[11px] font-semibold text-ink-700 disabled:opacity-40"
+        >
+          CSV
+        </button>
         <button
           type="button"
           onClick={() => setFilterOpen(true)}
