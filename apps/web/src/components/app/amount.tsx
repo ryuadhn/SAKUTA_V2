@@ -6,5 +6,5 @@ import { formatRupiah } from "@/lib/money";
 /** Nominal rupiah yang ikut tersembunyi saat pengguna menekan tombol mata. */
 export function Amount({ value }: { value: number }) {
   const { hidden } = useHideBalances();
-  return <>{hidden ? "Rp••••••" : formatRupiah(value)}</>;
+  return <>{hidden ? "Rp******" : formatRupiah(value)}</>;
 }
