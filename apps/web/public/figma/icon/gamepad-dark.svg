@@ -1,9 +1,6 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="17.38" height="12.64" viewBox="0 0 17.38 12.64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Group">
-<path id="Vector" d="M3.95 5.53H7.11" stroke-width="1.58" stroke-linecap="round" stroke-linejoin="round" stroke="#0E6B57"/>
-<path id="Vector_2" d="M5.53 3.95V7.11" stroke-width="1.58" stroke-linecap="round" stroke-linejoin="round" stroke="#0E6B57"/>
-<path id="Vector_3" d="M11.06 6.32H11.0679" stroke-width="1.58" stroke-linecap="round" stroke-linejoin="round" stroke="#0E6B57"/>
-<path id="Vector_4" d="M13.43 4.74H13.4379" stroke-width="1.58" stroke-linecap="round" stroke-linejoin="round" stroke="#0E6B57"/>
-<path id="Vector_5" d="M12.8928 0.79H4.4872C3.70532 0.790182 2.95127 1.08023 2.37082 1.60407C1.79036 2.12791 1.42472 2.84834 1.34458 3.6261C1.33984 3.66718 1.33668 3.70589 1.33115 3.74618C1.26716 4.27864 0.79 8.26024 0.79 9.48C0.79 10.1086 1.0397 10.7114 1.48416 11.1558C1.92862 11.6003 2.53144 11.85 3.16 11.85C3.95 11.85 4.345 11.455 4.74 11.06L5.85706 9.94294C6.1533 9.64661 6.55511 9.48009 6.97412 9.48H10.4059C10.8249 9.48009 11.2267 9.64661 11.5229 9.94294L12.64 11.06C13.035 11.455 13.43 11.85 14.22 11.85C14.8486 11.85 15.4514 11.6003 15.8958 11.1558C16.3403 10.7114 16.59 10.1086 16.59 9.48C16.59 8.25945 16.1128 4.27864 16.0489 3.74618C16.0433 3.70668 16.0402 3.66718 16.0354 3.62689C15.9555 2.84899 15.5899 2.12836 15.0094 1.60436C14.429 1.08036 13.6748 0.790202 12.8928 0.79Z" stroke-width="1.58" stroke-linecap="round" stroke-linejoin="round" stroke="#0E6B57"/>
-</g>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M6 12H10M8 10V14" stroke="#0E6B57" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="15" cy="13" r="1.1" fill="#0E6B57"/>
+  <circle cx="17.5" cy="11" r="1.1" fill="#0E6B57"/>
+  <path d="M17.32 5H6.68C4.82 5 3.26 6.38 3.03 8.23L2.27 14.35C2.02 16.36 3.59 18.14 5.62 18.14C6.53 18.14 7.41 17.77 8.05 17.12L9.34 15.81C9.72 15.42 10.24 15.2 10.78 15.2H13.22C13.76 15.2 14.28 15.42 14.66 15.81L15.95 17.12C16.59 17.77 17.47 18.14 18.38 18.14C20.41 18.14 21.98 16.36 21.73 14.35L20.97 8.23C20.74 6.38 19.18 5 17.32 5Z" stroke="#0E6B57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
