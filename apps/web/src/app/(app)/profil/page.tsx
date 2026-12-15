@@ -138,6 +138,12 @@ export default function ProfilPage() {
           }}
         />
         <MenuRow
+          title="Kelola kategori"
+          description="Tambah, ubah, atau arsipkan"
+          icon="/figma/icon/tag.svg"
+          href="/profil/kategori"
+        />
+        <MenuRow
           title="Pengaturan"
           description="Preferensi dan tampilan"
           icon="/figma/icon/settings.svg"
