@@ -144,6 +144,18 @@ export default function ProfilPage() {
           href="/profil/kategori"
         />
         <MenuRow
+          title="Dompet & transfer"
+          description="Tunai, bank, dan e-wallet"
+          icon="/figma/icon/wallet.svg"
+          href="/dompet"
+        />
+        <MenuRow
+          title="Target tabungan"
+          description="Rencana dana dan progres"
+          icon="/figma/icon/bag.svg"
+          href="/target"
+        />
+        <MenuRow
           title="Pengaturan"
           description="Preferensi dan tampilan"
           icon="/figma/icon/settings.svg"
