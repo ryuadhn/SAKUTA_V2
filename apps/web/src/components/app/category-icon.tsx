@@ -5,10 +5,10 @@ import Image from "next/image";
  * lalu digambar dengan tinggi `size` agar tidak gepeng.
  */
 const ASSETS: Record<string, { src: string; w: number; h: number }> = {
-  utensils: { src: "/figma/icon/utensils.svg", w: 15.58, h: 15.58 },
-  bus: { src: "/figma/icon/bus.svg", w: 14.22, h: 15.8 },
-  "shopping-bag": { src: "/figma/icon/bag.svg", w: 15.58, h: 15.58 },
-  gamepad: { src: "/figma/icon/gamepad.svg", w: 17.38, h: 12.64 },
+  utensils: { src: "/figma/icon/utensils.svg", w: 24, h: 24 },
+  bus: { src: "/figma/icon/bus.svg", w: 24, h: 24 },
+  "shopping-bag": { src: "/figma/icon/bag.svg", w: 24, h: 24 },
+  gamepad: { src: "/figma/icon/gamepad.svg", w: 24, h: 24 },
   wallet: { src: "/figma/icon/wallet.svg", w: 12.6, h: 13.2644 },
   "hand-coins": { src: "/figma/icon/wallet.svg", w: 12.6, h: 13.2644 },
   tag: { src: "/figma/icon/tag.svg", w: 15.8, h: 15.8 },
@@ -60,7 +60,7 @@ export function CategoryIcon({
   const asset = ASSETS[name];
   const fill = color ?? TILE[name] ?? "#dce9e2";
   const src = asset ? (TILE_GLYPH[fill.toLowerCase()]?.[name] ?? asset.src) : null;
-  const box = size ?? (tile ? Math.round(tile * 0.44) : 14);
+  const box = size ?? (tile ? Math.round(tile * 0.5) : 16);
   const scale = asset ? box / Math.max(asset.w, asset.h) : 1;
   const width = asset ? asset.w * scale : box;
   const height = asset ? asset.h * scale : box;
