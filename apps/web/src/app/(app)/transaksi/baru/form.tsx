@@ -9,10 +9,17 @@ import { PageHeader } from "@/components/app/page-header";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCategories } from "@/features/categories/hooks";
 import { useCreateTransaction } from "@/features/transactions/hooks";
+import { useWallets } from "@/features/wallets/hooks";
 import { ApiError } from "@/lib/api/client";
 import type { TransactionType } from "@/lib/api/types";
 import { formatNumber, parseAmountInput } from "@/lib/money";
 import { todayIso } from "@/lib/period";
+import {
+  loadQuickTemplates,
+  saveQuickTemplate,
+  type QuickTemplate,
+} from "@/lib/quick-templates";
+import { enqueueOfflineTransaction } from "@/lib/offline-queue";
 
 const QUICK = [10_000, 50_000, 100_000] as const;
 const QUICK_LABEL: Record<number, string> = {
@@ -52,6 +59,9 @@ export function TransactionForm() {
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [date, setDate] = useState(todayIso());
+  const [walletId, setWalletId] = useState<string>("");
+  const [saveAsTemplate, setSaveAsTemplate] = useState(false);
+  const [templates, setTemplates] = useState<QuickTemplate[]>(() => loadQuickTemplates());
   const [error, setError] = useState<string | null>(null);
   const [fields, setFields] = useState<Record<string, string>>({});
   const dateInput = useRef<HTMLInputElement>(null);
@@ -62,6 +72,7 @@ export function TransactionForm() {
   );
 
   const categories = useCategories(type);
+  const wallets = useWallets();
   const create = useCreateTransaction();
 
   const amount = useMemo(() => parseAmountInput(amountText), [amountText]);
@@ -71,6 +82,15 @@ export function TransactionForm() {
     if (next === type) return;
     setType(next);
     setCategoryId(null);
+  }
+
+  function applyTemplate(tpl: QuickTemplate) {
+    if (tpl.type !== type) {
+      setType(tpl.type);
+      setCategoryId(null);
+    }
+    setAmountText(String(tpl.amount));
+    setNote(tpl.note);
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -88,22 +108,44 @@ export function TransactionForm() {
       return;
     }
 
+    const payload = {
+      client_id: clientId,
+      type,
+      amount: amount as number,
+      category_id: categoryId as string,
+      wallet_id: walletId || null,
+      note: note.trim() ? note.trim() : null,
+      occurred_at: `${date}T${nowTime()}:00+07:00`,
+    };
+
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      enqueueOfflineTransaction(payload);
+      window.dispatchEvent(new Event("sakuta:offline-queue"));
+      router.replace("/riwayat");
+      return;
+    }
+
     try {
-      const transaction = await create.mutateAsync({
-        client_id: clientId,
-        type,
-        amount: amount as number,
-        category_id: categoryId as string,
-        note: note.trim() ? note.trim() : null,
-        occurred_at: `${date}T${nowTime()}:00+07:00`,
-      });
+      const transaction = await create.mutateAsync(payload);
+      if (saveAsTemplate && note.trim()) {
+        setTemplates(
+          saveQuickTemplate({
+            label: note.trim().slice(0, 18),
+            type,
+            amount: amount as number,
+            note: note.trim(),
+          }),
+        );
+      }
       router.replace(`/transaksi/berhasil?id=${transaction.id}`);
     } catch (caught) {
       if (caught instanceof ApiError) {
         setError(caught.message);
         setFields(caught.fields);
       } else {
-        setError("Tidak bisa menyimpan. Periksa koneksi lalu coba lagi.");
+        enqueueOfflineTransaction(payload);
+        window.dispatchEvent(new Event("sakuta:offline-queue"));
+        router.replace("/riwayat");
       }
     }
   }
@@ -144,7 +186,20 @@ export function TransactionForm() {
         </div>
       </div>
 
-      <div className="mx-5 mt-4 relative h-[158px] overflow-hidden rounded-[22px] bg-ink-900">
+      <div className="mt-2.5 flex gap-2 overflow-x-auto px-5 pb-0.5 no-scrollbar" aria-label="Template cepat">
+        {templates.map((tpl) => (
+          <button
+            key={tpl.id}
+            type="button"
+            onClick={() => applyTemplate(tpl)}
+            className="shrink-0 rounded-full border border-line bg-paper-0 px-3 py-1 text-[11px] font-semibold text-ink-700 transition hover:bg-paper-100"
+          >
+            {tpl.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mx-5 mt-3 relative h-[158px] overflow-hidden rounded-[22px] bg-ink-900">
         <Image
           src="/figma/brand/flower-outer.svg"
           alt=""
@@ -290,6 +345,27 @@ export function TransactionForm() {
           tabIndex={-1}
         />
 
+        {(wallets.data ?? []).length > 0 ? (
+          <div className="flex h-[54px] items-center gap-3 px-[17px]">
+            <label htmlFor="dompet" className="w-[70px] shrink-0 text-[11.5px] font-semibold text-slate-600">
+              Dompet
+            </label>
+            <select
+              id="dompet"
+              value={walletId}
+              onChange={(event) => setWalletId(event.target.value)}
+              className="min-w-0 flex-1 bg-transparent text-[12.5px] font-semibold tracking-[-0.2px] text-ink-700 outline-none"
+            >
+              <option value="">Tunai (tanpa dompet)</option>
+              {(wallets.data ?? []).map((w) => (
+                <option key={w.id} value={w.id}>
+                  {w.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+
         <div className="flex h-[54px] items-center gap-3 px-[17px]">
           <label htmlFor="catatan" className="w-[70px] shrink-0 text-[11.5px] font-semibold text-slate-600">
             Catatan
@@ -304,6 +380,18 @@ export function TransactionForm() {
             className="min-w-0 flex-1 bg-transparent text-[12.5px] font-semibold tracking-[-0.2px] text-ink-700 outline-none placeholder:font-semibold placeholder:text-[#64746c]"
           />
         </div>
+
+        <label className="flex h-[44px] cursor-pointer items-center gap-2.5 px-[17px]">
+          <input
+            type="checkbox"
+            checked={saveAsTemplate}
+            onChange={(e) => setSaveAsTemplate(e.target.checked)}
+            className="size-4 accent-ink-900"
+          />
+          <span className="text-[11.5px] font-medium text-slate-600">
+            Simpan sebagai template cepat
+          </span>
+        </label>
       </div>
 
       <div className="mx-5 mt-[10px] flex min-h-11 items-center gap-[9px] rounded-[12px] bg-[#eaf0eb] px-3 py-2">
