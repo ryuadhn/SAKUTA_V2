@@ -1,88 +1,101 @@
 ﻿# Sakuta
 
-Aplikasi pencatat keuangan pribadi untuk pengguna Indonesia: catat pengeluaran dalam hitungan detik, lihat sisa budget per kategori, dan pahami ke mana uang pergi lewat laporan bulanan.
+Aplikasi pencatat keuangan pribadi (**PWA mobile-first**) untuk pengguna Indonesia: catat pemasukan dan pengeluaran dalam hitungan detik, pantau sisa budget per kategori, dan pahami alur pengeluaran lewat laporan bulanan.
 
-Tampilan diambil dari desain Figma 67 layar, lalu diimplementasikan sebagai **PWA mobile-first** dengan **FastAPI + PostgreSQL** di belakangnya.
+> Repositori publik ini berisi implementasi **frontend web** (`apps/web`) serta dokumentasi produk dan arsitektur (`docs/`).
 
-> Status: M1â€“M7 selesai (API + web). Sisa: mode offline dan rilis. Lihat [docs/ROADMAP.md](docs/ROADMAP.md).
+## Tujuan Proyek
 
-## Kenapa proyek ini ada
+Aplikasi keuangan harian sering terasa berat karena terlalu banyak langkah dan istilah akuntansi. Sakuta berfokus pada tiga hal utama:
 
-Aplikasi keuangan pribadi yang umum dipakai terasa berat untuk pencatatan harian: terlalu banyak langkah, terlalu banyak istilah akuntansi, dan laporan yang tidak menjawab pertanyaan sederhana â€” "bulan ini aku boros di mana?". Sakuta dirancang untuk tiga hal: input cepat, budget yang terlihat, dan laporan yang bisa dibaca tanpa belajar akuntansi.
+- **Input cepat** — catat transaksi manual maupun lewat chat berbahasa alami.
+- **Budget terlihat** — pantau batas pengeluaran per kategori setiap bulan.
+- **Laporan ringkas** — pahami ke mana uang pergi tanpa perlu belajar akuntansi.
 
-## Fitur
+## Fitur Utama
 
 | Fitur | Status |
 |---|---|
-| Daftar, masuk, sesi yang bisa diperpanjang | Selesai |
+| Autentikasi (daftar, masuk, rotasi sesi) | Selesai |
 | Catat pemasukan & pengeluaran + validasi | Selesai |
-| Kategori bawaan + kategori buatan sendiri | Selesai |
-| Budget per kategori per bulan | Selesai |
-| Ringkasan bulanan, laporan per kategori, analisis | Selesai |
-| Riwayat + filter + pagination | Selesai |
-| Chat catat (kalimat â†’ transaksi) | Selesai, LLM opsional |
-| Antarmuka PWA | Selesai (login, home, riwayat, budget, laporan, profil, tambah) |
-| Mode offline dengan antrean sinkronisasi | Belum |
+| Kategori bawaan & kategori kustom | Selesai |
+| Budget bulanan per kategori | Selesai |
+| Ringkasan bulanan, rincian kategori, & analisis | Selesai |
+| Riwayat transaksi dengan filter & pagination | Selesai |
+| Catat transaksi lewat chat (kalimat → transaksi) | Selesai |
+| Mode privasi (sembunyikan nominal saldo) | Selesai |
+| Antarmuka PWA mobile-first | Selesai |
+| Mode offline dengan antrean sinkronisasi | Dalam rencana |
 
-## Stack
+## Tech Stack (Web)
 
-- **Web** â€” Next.js (App Router), TypeScript strict, Tailwind CSS, TanStack Query
-- **API** â€” FastAPI, SQLAlchemy 2 async, Alembic, Pydantic v2
-- **Database** â€” PostgreSQL (SQLite untuk uji cepat lokal)
-- **Auth** â€” JWT access token + refresh token rotasi di cookie httpOnly
-- **Test** â€” pytest (API), Vitest (web)
-- **Tooling** â€” uv (Python), npm (Node), GitHub Actions
+- **Framework**: Next.js (App Router) & React
+- **Bahasa**: TypeScript (`strict`)
+- **Styling**: Tailwind CSS + design tokens (`src/styles/tokens.css`)
+- **State & Fetching**: TanStack Query
+- **Testing & Linting**: Vitest, ESLint
 
-## Mulai
+## Menjalankan Web Secara Lokal
 
-Prasyarat: Python 3.11+, [uv](https://docs.astral.sh/uv/), Node 20+, PostgreSQL.
+Prasyarat: **Node.js 20+** dan **npm**.
 
 ```powershell
-# 1. Database (pakai Postgres lokal atau Neon, lalu isi DATABASE_URL)
-cd apps\api
-Copy-Item .env.example .env
-uv sync
-uv run alembic upgrade head
-uv run python -m sakuta.seed        # akun demo + data contoh
-
-# 2. API
-uv run uvicorn sakuta.main:app --reload --port 8000   # docs: http://127.0.0.1:8000/docs
-
-# 3. Web (terminal terpisah)
 cd apps\web
-Copy-Item .env.example .env.local
 npm install
-npm run dev                         # http://127.0.0.1:3000
 ```
 
-Atau jalankan keduanya sekaligus: `.\scripts\dev.ps1`.
+Buat file `.env.local` di dalam `apps/web` untuk mengarahkan ke URL API backend:
 
-Akun demo: `demo@sakuta.app` / `demo12345`.
-
-## Struktur
-
-```
-apps/api/   FastAPI: models, schemas, services, routers
-apps/web/   Next.js: app/, components/, features/, lib/
-docs/       PRD, desain, data model, API, kualitas, roadmap, ADR, runbook
+```env
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
 
-Aturan penempatan file ada di [AGENTS.md](AGENTS.md). Dokumen produk ada di [PRD.md](PRD.md).
+Lalu jalankan server pengembangan:
+
+```powershell
+npm run dev
+```
+
+Aplikasi web dapat diakses di `http://127.0.0.1:3000`.
+
+### Perintah Berguna (`apps/web`)
+
+```powershell
+npm run lint        # Cek aturan ESLint
+npm run typecheck   # Cek tipe TypeScript
+npm test            # Jalankan unit test (Vitest)
+npm run build       # Build produksi Next.js
+```
+
+## Struktur Repositori
+
+```text
+apps/
+  web/              Frontend Next.js (App Router)
+    public/         Aset statis, manifest PWA, ikon Figma
+    src/
+      app/          Route dan layout halaman ((public) & (app))
+      components/   Primitif UI (ui/) dan komponen komposit (app/)
+      features/     API client, hooks TanStack Query, & skema per domain
+      lib/          Utilitas lintas fitur (format uang, periode, privasi)
+      styles/       Design tokens dan stylesheet global
+docs/               Dokumentasi produk, desain, data model, API, & kualitas
+```
 
 ## Dokumentasi
 
 | Dokumen | Isi |
 |---|---|
-| [PRD.md](PRD.md) | masalah, persona, scope, user story |
-| [docs/DESIGN.md](docs/DESIGN.md) | peta layar Figma â†’ route, token, komponen |
-| [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | tabel, kolom, aturan data |
-| [docs/API.md](docs/API.md) | endpoint dan format error |
-| [docs/QUALITY.md](docs/QUALITY.md) | definition of done, tes, a11y, performa |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | milestone dan status |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | catatan keputusan teknis |
-| [docs/RUNBOOK.md](docs/RUNBOOK.md) | deploy, seed, reset demo, kuota LLM |
+| [PRD.md](PRD.md) | Latar belakang, persona, cakupan, dan user story |
+| [AGENTS.md](AGENTS.md) | Konvensi kode dan panduan pengembangan |
+| [docs/DESIGN.md](docs/DESIGN.md) | Peta layar Figma → route, token, dan komponen |
+| [docs/DATA_MODEL.md](docs/DATA_MODEL.md) | Skema entitas dan aturan data |
+| [docs/API.md](docs/API.md) | Kontrak endpoint dan format error |
+| [docs/QUALITY.md](docs/QUALITY.md) | Standar kualitas, pengujian, aksesibilitas, dan performa |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Milestone dan status pengembangan |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Catatan keputusan teknis |
+| [docs/RUNBOOK.md](docs/RUNBOOK.md) | Panduan operasional dan pemeliharaan |
 
 ## Lisensi
 
-MIT â€” lihat [LICENSE](LICENSE).
-
+MIT — lihat [LICENSE](LICENSE).
