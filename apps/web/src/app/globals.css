@@ -45,6 +45,7 @@
   --shadow-sheet: var(--sakuta-shadow-sheet);
 
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-num: var(--font-num), var(--font-jakarta), system-ui, sans-serif;
 }
 
 @layer base {
@@ -73,6 +74,7 @@
 
 @layer utilities {
   .tabular {
+    font-family: var(--font-num);
     font-variant-numeric: tabular-nums;
   }
 
