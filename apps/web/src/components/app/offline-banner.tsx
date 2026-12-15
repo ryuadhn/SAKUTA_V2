@@ -1,30 +1,53 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 import { createTransaction } from "@/features/transactions/api";
 import { loadOfflineQueue, removeOfflineTransaction } from "@/lib/offline-queue";
 
+function subscribeOnline(callback: () => void) {
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+}
+
+function subscribeQueue(callback: () => void) {
+  window.addEventListener("sakuta:offline-queue", callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener("sakuta:offline-queue", callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
 export function OfflineBanner() {
   const client = useQueryClient();
-  const [online, setOnline] = useState(
-    () => (typeof navigator === "undefined" ? true : navigator.onLine),
+  const online = useSyncExternalStore(
+    subscribeOnline,
+    () => navigator.onLine,
+    () => true,
   );
-  const [pendingCount, setPendingCount] = useState(() => loadOfflineQueue().length);
+  const pendingCount = useSyncExternalStore(
+    subscribeQueue,
+    () => loadOfflineQueue().length,
+    () => 0,
+  );
   const [syncing, setSyncing] = useState(false);
 
   const flushQueue = useCallback(async () => {
     const queue = loadOfflineQueue();
-    setPendingCount(queue.length);
-    if (queue.length === 0 || (typeof navigator !== "undefined" && !navigator.onLine)) return;
+    if (queue.length === 0 || !navigator.onLine) return;
 
     setSyncing(true);
     for (const item of queue) {
       try {
         await createTransaction(item);
-        const remaining = removeOfflineTransaction(item.client_id);
-        setPendingCount(remaining.length);
+        removeOfflineTransaction(item.client_id);
+        window.dispatchEvent(new Event("sakuta:offline-queue"));
       } catch {
         break;
       }
@@ -36,35 +59,17 @@ export function OfflineBanner() {
   }, [client]);
 
   useEffect(() => {
-    const onOnline = () => {
-      setOnline(true);
-      void flushQueue();
-    };
-    const onOffline = () => setOnline(false);
-    const onQueueChanged = () => setPendingCount(loadOfflineQueue().length);
-
-    window.addEventListener("online", onOnline);
-    window.addEventListener("offline", onOffline);
-    window.addEventListener("sakuta:offline-queue", onQueueChanged);
-
-    const timer =
-      navigator.onLine && loadOfflineQueue().length > 0
-        ? window.setTimeout(() => void flushQueue(), 0)
-        : undefined;
-    return () => {
-      if (timer !== undefined) window.clearTimeout(timer);
-      window.removeEventListener("online", onOnline);
-      window.removeEventListener("offline", onOffline);
-      window.removeEventListener("sakuta:offline-queue", onQueueChanged);
-    };
-  }, [flushQueue]);
+    if (!online || pendingCount === 0) return;
+    const timer = window.setTimeout(() => void flushQueue(), 0);
+    return () => window.clearTimeout(timer);
+  }, [online, pendingCount, flushQueue]);
 
   if (online && pendingCount === 0) return null;
 
   return (
     <div
       role="status"
-      className="mx-auto flex max-w-[430px] items-center justify-between bg-ink-900 px-4 py-2 text-[11.5px] font-semibold text-paper-0"
+      className="mx-auto flex max-w-[390px] items-center justify-between bg-ink-900 px-4 py-2 text-[11.5px] font-semibold text-paper-0"
     >
       <span>
         {!online
