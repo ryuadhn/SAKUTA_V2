@@ -131,13 +131,13 @@ export default function TargetPage() {
       </div>
 
       <GoalFormSheet
-        key={formOpen ? (editing?.id ?? "new") : "closed"}
+        key={formOpen ? `goal-${editing?.id ?? "new"}` : "goal-closed"}
         open={formOpen}
         editing={editing}
         onClose={() => setFormOpen(false)}
       />
       <ContributeSheet
-        key={contributing?.id ?? "closed"}
+        key={contributing ? `contrib-${contributing.id}` : "contrib-closed"}
         goal={contributing}
         onClose={() => setContributing(null)}
       />
