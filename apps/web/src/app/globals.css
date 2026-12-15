@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-ink-900: var(--sakuta-ink-900);
+  --color-ink-700: var(--sakuta-ink-700);
+
+  --color-green-700: var(--sakuta-green-700);
+  --color-green-600: var(--sakuta-green-600);
+  --color-green-500: var(--sakuta-green-500);
+
+  --color-slate-700: var(--sakuta-slate-700);
+  --color-slate-600: var(--sakuta-slate-600);
+  --color-slate-500: var(--sakuta-slate-500);
+
+  --color-sage-500: var(--sakuta-sage-500);
+  --color-sage-300: var(--sakuta-sage-300);
+  --color-sage-200: var(--sakuta-sage-200);
+  --color-sage-100: var(--sakuta-sage-100);
+
+  --color-sand-700: var(--sakuta-sand-700);
+  --color-sand-100: var(--sakuta-sand-100);
+
+  --color-lime-400: var(--sakuta-lime-400);
+
+  --color-paper-100: var(--sakuta-paper-100);
+  --color-paper-50: var(--sakuta-paper-50);
+  --color-paper-0: var(--sakuta-paper-0);
+  --color-line: var(--sakuta-line);
+
+  --color-danger-600: var(--sakuta-danger-600);
+  --color-danger-50: var(--sakuta-danger-50);
+  --color-warn-600: var(--sakuta-warn-600);
+  --color-warn-50: var(--sakuta-warn-50);
+
+  --radius-nav: var(--sakuta-radius-nav);
+  --radius-card: var(--sakuta-radius-card);
+  --radius-sheet: var(--sakuta-radius-sheet);
+  --radius-tile: var(--sakuta-radius-tile);
+  --radius-control: var(--sakuta-radius-control);
+
+  --shadow-card: var(--sakuta-shadow-card);
+  --shadow-saldo: var(--sakuta-shadow-saldo);
+  --shadow-fab: var(--sakuta-shadow-fab);
+  --shadow-sheet: var(--sakuta-shadow-sheet);
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--sakuta-paper-50);
+    color: var(--sakuta-ink-700);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sakuta-green-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--sakuta-lime-400);
+    color: var(--sakuta-ink-900);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .page-shell {
+    width: 100%;
+    max-width: 390px;
+    margin-inline: auto;
+    min-height: 100dvh;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-in {
+  animation: sheet-in 280ms var(--sakuta-ease);
+}
+
+.animate-fade-in {
+  animation: fade-in 200ms var(--sakuta-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
