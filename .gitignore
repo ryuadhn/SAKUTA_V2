@@ -1,0 +1,42 @@
+# --- secrets -----------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# --- node --------------------------------------------------------------
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- editor / os -------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# --- generated ---------------------------------------------------------
+# Tipe API dibuat ulang lewat `npm run api:types`, aman tidak di-commit.
+apps/web/src/lib/api/schema.d.ts
+
+# --- local db -----------------------------------------------------------
+*.db
+*.sqlite3
+
+# --- local scratch (screenshot Figma, log) ------------------------------
+tmp_figma/
