@@ -113,6 +113,23 @@ export default function HomePage() {
               <BarChart points={data?.daily ?? []} />
             </div>
 
+            <div className="grid grid-cols-2 gap-2.5">
+              <QuickTile
+                href="/dompet"
+                icon="/figma/icon/wallet.svg"
+                iconSize={15}
+                title="Dompet"
+                subtitle="Saldo & transfer"
+              />
+              <QuickTile
+                href="/target"
+                icon="/figma/icon/bag.svg"
+                iconSize={15}
+                title="Target"
+                subtitle="Tabungan"
+              />
+            </div>
+
             <div className="rounded-card bg-paper-0 px-[17px] py-[13px] shadow-card">
               <div className="flex items-center gap-[10px]">
                 <div className="min-w-0 flex-1">
