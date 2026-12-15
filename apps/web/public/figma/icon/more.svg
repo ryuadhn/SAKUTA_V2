@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Menu">
+<rect x="0.5" y="0.5" width="39" height="39" rx="13.5" fill="white"/>
+<rect x="0.5" y="0.5" width="39" height="39" rx="13.5" stroke="#E2E8E3"/>
+<path id="Titik" d="M13.995 20H14.005M19.995 20H20.005M25.995 20H26.005" stroke-width="2.4" stroke-linecap="round" stroke="#10211D"/>
+</g>
+</svg>

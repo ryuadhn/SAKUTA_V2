@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ikon">
+<g id="Bodi">
+<rect x="2.1" y="5.3" width="11.8" height="3.6" rx="1.1" stroke="#0E6B57" stroke-width="1.4"/>
+</g>
+<path id="Atap" d="M4.6 4.6L5.9 2.5H10.1L11.4 4.6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#0E6B57"/>
+<path id="Roda" d="M4.9 11.4C4.08178 11.4273 3.43656 12.1056 3.45021 12.9242C3.46385 13.7427 4.13132 14.3992 4.95 14.3992C5.76868 14.3992 6.43614 13.7427 6.44979 12.9242C6.46344 12.1056 5.81822 11.4273 5 11.4H4.9ZM11 11.4C10.1818 11.4273 9.53656 12.1056 9.55021 12.9242C9.56385 13.7427 10.2313 14.3992 11.05 14.3992C11.8687 14.3992 12.5361 13.7427 12.5498 12.9242C12.5634 12.1056 11.9182 11.4273 11.1 11.4H11Z" stroke-width="1.4" stroke-linecap="round" stroke="#0E6B57"/>
+</g>
+</svg>

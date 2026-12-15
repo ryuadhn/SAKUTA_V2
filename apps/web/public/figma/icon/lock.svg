@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Gembok">
+<g id="Badan">
+<rect x="3.225" y="7.625" width="9.55" height="6.75" rx="1.375" stroke="#516258" stroke-width="1.25"/>
+</g>
+<path id="Tali" d="M4.4 7V5C4.4 3.01177 6.01177 1.4 8 1.4C9.98823 1.4 11.6 3.01177 11.6 5V7" stroke-width="1.25" stroke-linecap="round" stroke="#516258"/>
+</g>
+</svg>

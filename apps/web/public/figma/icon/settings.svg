@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ikon">
+<path id="g1" d="M1.4 4.6H14.6" stroke-width="1.35" stroke-linecap="round" stroke="#0E6B57"/>
+<path id="g2" d="M1.4 11.4H14.6" stroke-width="1.35" stroke-linecap="round" stroke="#0E6B57"/>
+<g id="k1">
+<rect x="4.875" y="3.275" width="4.65" height="4.65" rx="2.325" fill="white"/>
+<rect x="4.875" y="3.275" width="4.65" height="4.65" rx="2.325" stroke="#0E6B57" stroke-width="1.35"/>
+</g>
+<g id="k2">
+<rect x="10.275" y="10.075" width="4.65" height="4.65" rx="2.325" fill="white"/>
+<rect x="10.275" y="10.075" width="4.65" height="4.65" rx="2.325" stroke="#0E6B57" stroke-width="1.35"/>
+</g>
+</g>
+</svg>
